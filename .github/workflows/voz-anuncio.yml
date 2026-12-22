@@ -1,0 +1,25 @@
+name: Voz de anúncio (ElevenLabs)
+on:
+  workflow_dispatch:
+    inputs:
+      texto: { description: "O que a voz fala", required: true }
+      nome: { description: "Nome do arquivo (sem .mp3)", required: true, default: "aviso" }
+      voice: { description: "ID da voz (Chris)", default: "iP95p4xoKVk53GoZ742B" }
+permissions: { contents: write }
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      TEXTO: ${{ inputs.texto }}
+      NOME: ${{ inputs.nome }}
+      VOICE: ${{ inputs.voice }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p anuncios
+          body=$(jq -n --arg t "$TEXTO" '{text:$t, model_id:"eleven_v3", language_code:"pt", voice_settings:{stability:0.5, similarity_boost:0.8, style:0.45, use_speaker_boost:true}}')
+          code=$(curl -s -o "anuncios/$NOME.mp3" -w "%{http_code}" -X POST "https://api.elevenlabs.io/v1/text-to-speech/$VOICE?output_format=mp3_44100_128" -H "xi-api-key: $KEY" -H "Content-Type: application/json" -d "$body")
+          echo "HTTP $code"; [ "$code" = "200" ] || { cat "anuncios/$NOME.mp3"; exit 1; }
+          git config user.name "Gean Alves"; git config user.email "geansdp2@users.noreply.github.com"
+          git add anuncios; git commit -q -m "Voz de anúncio $NOME [skip ci]"; git push
