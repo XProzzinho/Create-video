@@ -50,6 +50,14 @@
     "east"
    ],
    "animation_name": "andar"
+  },
+  "jovem/passos": {
+   "mode": "v3",
+   "template_action": "walking",
+   "directions": [
+    "east"
+   ],
+   "animation_name": "passos"
   }
  },
  "imgs": {
@@ -209,6 +217,30 @@
    "detail": "highly detailed",
    "view": "side",
    "direction": "east",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "rosto_jovem2": {
+   "description": "pixel art portrait bust of a young man with light tan skin, tousled medium-short chestnut brown hair with bangs, brown eyes, thick eyebrows, cream linen shirt and brown leather vest, amazed surprised expression, mouth slightly open, looking at the viewer",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "south",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "rosto_heroi2": {
+   "description": "pixel art portrait bust of a young man with light tan skin, tousled medium-short chestnut brown hair with bangs, brown eyes, thick eyebrows, ornate golden bronze plate armor with big round pauldrons, orange scarf and cape, fierce determined look with a slight smile, looking at the viewer",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "south",
    "no_background": true,
    "outline": "selective outline"
   }

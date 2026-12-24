@@ -35,12 +35,6 @@ for n, c in P["chars"].items():
     s, r = call("POST", "/create-character-v3", c)
     if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
     if wait(r["background_job_id"]): st["chars"][n] = r["character_id"]; log(f"{n}: ok")
-for n, a in P["anims"].items():
-    ch = n.split("/")[0]
-    if n in st["anims"] or ch not in st["chars"]: continue
-    s, r = call("POST", "/animate-character", {**a, "character_id": st["chars"][ch]})
-    if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
-    if all([wait(j) for j in r["background_job_ids"]]): st["anims"][n] = r.get("animation_group_id"); log(f"{n}: ok")
 def saldo():
     s, r = call("GET", "/balance"); return (r.get("subscription") or {}).get("generations") if s == 200 else None
 os.makedirs(f"{D}/img", exist_ok=True)
@@ -50,6 +44,12 @@ for n, b in P.get("imgs", {}).items():
     s, r = call("POST", "/create-image-pixen", b)
     if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
     open(f"{D}/img/{n}.png", "wb").write(base64.b64decode(r["image"]["base64"].split(",")[-1])); st["imgs"][n] = 1; log(f"{n}: ok, restam {saldo()}")
+for n, a in P["anims"].items():
+    ch = n.split("/")[0]
+    if n in st["anims"] or ch not in st["chars"]: continue
+    s, r = call("POST", "/animate-character", {**a, "character_id": st["chars"][ch]})
+    if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
+    if all([wait(j) for j in r["background_job_ids"]]): st["anims"][n] = r.get("animation_group_id"); log(f"{n}: ok")
 for n, i in st["chars"].items():
     s, z = call("GET", f"/characters/{i}/zip", raw=True)
     if s == 200: zipfile.ZipFile(io.BytesIO(z)).extractall(f"{D}/{n}")
