@@ -28,6 +28,18 @@
           "south-west": "Idle/rotations/south-west.png"
         },
         "animations": {
+          "passos": {
+            "east": [
+              "Idle/animations/passos/east/frame_000.png",
+              "Idle/animations/passos/east/frame_001.png",
+              "Idle/animations/passos/east/frame_002.png",
+              "Idle/animations/passos/east/frame_003.png",
+              "Idle/animations/passos/east/frame_004.png",
+              "Idle/animations/passos/east/frame_005.png",
+              "Idle/animations/passos/east/frame_006.png",
+              "Idle/animations/passos/east/frame_007.png"
+            ]
+          },
           "andar": {
             "east": [
               "Idle/animations/andar/east/frame_000.png",
@@ -46,5 +58,5 @@
     }
   ],
   "export_version": "3.1",
-  "export_date": "2026-12-24T15:02:38.493707"
+  "export_date": "2026-12-24T15:06:50.567035"
 }
