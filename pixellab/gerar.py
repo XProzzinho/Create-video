@@ -1,9 +1,9 @@
 """Gera personagens e animacoes no PixelLab. A chave vem dos secrets e nunca e impressa nem salva."""
-import os, json, time, urllib.request, urllib.error, io, zipfile
+import base64, os, json, time, urllib.request, urllib.error, io, zipfile
 D = "pixellab"; API = "https://api.pixellab.ai/v2"
 NAMES = ["PIXELLAB_API_KEY","PIXL_API_KEY","PIXLAB_API_KEY","PIXELAB_API_KEY","PIXELLAB","PIXLAB","PIXELLAB_KEY","PIXL_KEY"]
 st_f = f"{D}/estado.json"; st = json.load(open(st_f)) if os.path.exists(st_f) else {}
-st["log"] = []; st.setdefault("chars", {}); st.setdefault("anims", {})
+st["log"] = []; st.setdefault("chars", {}); st.setdefault("anims", {}); st.setdefault("imgs", {})
 def save(): json.dump(st, open(st_f, "w"), indent=1, ensure_ascii=False)
 def log(m): print(m, flush=True); st["log"].append(str(m)[:500]); save()
 key = None
@@ -41,6 +41,15 @@ for n, a in P["anims"].items():
     s, r = call("POST", "/animate-character", {**a, "character_id": st["chars"][ch]})
     if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
     if all([wait(j) for j in r["background_job_ids"]]): st["anims"][n] = r.get("animation_group_id"); log(f"{n}: ok")
+def saldo():
+    s, r = call("GET", "/balance"); return (r.get("subscription") or {}).get("generations") if s == 200 else None
+os.makedirs(f"{D}/img", exist_ok=True)
+for n, b in P.get("imgs", {}).items():
+    if n in st["imgs"]: continue
+    if (saldo() or 0) < 1: log("sem geracoes"); break
+    s, r = call("POST", "/create-image-pixen", b)
+    if s >= 300: log(f"{n}: HTTP {s} {r}"); continue
+    open(f"{D}/img/{n}.png", "wb").write(base64.b64decode(r["image"]["base64"].split(",")[-1])); st["imgs"][n] = 1; log(f"{n}: ok, restam {saldo()}")
 for n, i in st["chars"].items():
     s, z = call("GET", f"/characters/{i}/zip", raw=True)
     if s == 200: zipfile.ZipFile(io.BytesIO(z)).extractall(f"{D}/{n}")

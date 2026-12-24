@@ -1,2 +1,216 @@
-{"chars": {"heroi": {"description": "original fantasy heavy knight, young man with brown skin, short dark brown hair, amber eyes, no helmet, bronze plate armor with large round pauldrons over a dark green tunic, orange cape, brown leather boots, carrying a tall green and bronze kite shield with a gold four-pointed star, spiked iron mace", "image_size": {"width": 128, "height": 128}, "view": "side", "detail": "high detail", "outline": "selective outline", "name": "heroi"}},
- "anims": {"heroi/ataque": {"mode": "v3", "action_description": "raises the shield and bashes forward with it, then swings the mace", "frame_count": 8, "directions": ["east"], "animation_name": "ataque"}}}
+{
+ "chars": {
+  "heroi": {
+   "description": "original fantasy heavy knight, young man with brown skin, short dark brown hair, amber eyes, no helmet, bronze plate armor with large round pauldrons over a dark green tunic, orange cape, brown leather boots, carrying a tall green and bronze kite shield with a gold four-pointed star, spiked iron mace",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "view": "side",
+   "detail": "high detail",
+   "outline": "selective outline",
+   "name": "heroi"
+  },
+  "jovem": {
+   "description": "original character, young man with brown skin, short dark brown hair, amber eyes, no armor, simple cream linen shirt with a brown leather vest, dark trousers, brown boots, small travel satchel, empty hands, no weapon",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "view": "side",
+   "detail": "high detail",
+   "outline": "selective outline",
+   "name": "jovem"
+  }
+ },
+ "anims": {
+  "heroi/ataque": {
+   "mode": "v3",
+   "action_description": "raises the shield and bashes forward with it, then swings the mace",
+   "frame_count": 8,
+   "directions": [
+    "east"
+   ],
+   "animation_name": "ataque"
+  },
+  "jovem/andar": {
+   "mode": "v3",
+   "action_description": "walking slowly with head lowered, sad",
+   "frame_count": 8,
+   "directions": [
+    "east"
+   ],
+   "animation_name": "andar"
+  },
+  "heroi/andar": {
+   "mode": "v3",
+   "action_description": "walking forward confidently carrying the shield",
+   "frame_count": 8,
+   "directions": [
+    "east"
+   ],
+   "animation_name": "andar"
+  }
+ },
+ "imgs": {
+  "bg_catedral": {
+   "description": "side view pixel art game background, empty scene with no people, interior of a tall gothic cathedral, colorful stained glass windows, golden beam of light falling on a round stone altar platform in the center, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_salao": {
+   "description": "side view pixel art game background, empty scene with no people, noble castle hall interior at evening, crimson banners with a sword emblem, stone columns, candle chandeliers, a few steps on the right, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_portao": {
+   "description": "side view pixel art game background, empty scene with no people, outside of a huge castle gate at night, closed iron portcullis, dark blue rainy sky, muddy road, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_vila": {
+   "description": "side view pixel art game background, empty scene with no people, medieval village street in the morning, blacksmith shop with swords, shields and armor on display, wooden signs without text, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_floresta": {
+   "description": "side view pixel art game background, empty scene with no people, wild swampy forest clearing, giant trees, green mist, ponds with reeds, sun rays, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_quarto": {
+   "description": "side view pixel art game background, empty scene with no people, modern dark bedroom at night, glowing computer monitors showing a fantasy game, a virtual reality headset on the desk, neon cyan light, window with city lights, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "bg_horizonte": {
+   "description": "side view pixel art game background, empty scene with no people, grassy cliff at sunset overlooking a vast fantasy valley with distant mountains, a walled city and a river, orange and purple sky, large sun, flat ground along the bottom quarter, moody cinematic lighting, rich detail",
+   "image_size": {
+    "width": 288,
+    "height": 384
+   },
+   "detail": "highly detailed",
+   "view": "side"
+  },
+  "sapo1": {
+   "description": "giant monster frog, warty green skin, angry yellow eyes, crouching ready to jump, full body, facing left",
+   "image_size": {
+    "width": 96,
+    "height": 96
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "west",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "sapo2": {
+   "description": "giant monster frog leaping through the air with legs stretched and mouth wide open, warty green skin, yellow eyes, full body, facing left",
+   "image_size": {
+    "width": 96,
+    "height": 96
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "west",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "prima": {
+   "description": "original character, proud young noblewoman swordswoman with long wavy silver-blue hair in a braid, elegant long navy blue military coat with gold trim, high collar, trousers and boots, raising a glowing golden sword to the sky, confident smile, full body, facing left",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "west",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "pai": {
+   "description": "original character, stern middle-aged nobleman with gray beard and swept back gray hair, long black and crimson coat with fur collar, sword at the waist, angrily pointing forward with one arm, full body, facing left",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "west",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "aventureiro": {
+   "description": "original character, scared skinny adventurer boy with messy blond hair, blue hooded tunic, backpack, running away in panic, mouth open, full body, facing left",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "west",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "rosto_jovem": {
+   "description": "pixel art portrait bust of a original character, young man with brown skin, short dark brown hair, amber eyes, simple cream linen shirt, surprised wide open glowing eyes, looking at the viewer",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "south",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "rosto_heroi": {
+   "description": "pixel art portrait bust of a original character, young man with brown skin, short dark brown hair, amber eyes, bronze plate armor with large round pauldrons, orange cape, determined confident smirk, looking at the viewer",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "south",
+   "no_background": true,
+   "outline": "selective outline"
+  },
+  "padre": {
+   "description": "original character, old priest with long white robes and golden trim, holding a tall staff with a glowing blue crystal, full body, facing right",
+   "image_size": {
+    "width": 128,
+    "height": 128
+   },
+   "detail": "highly detailed",
+   "view": "side",
+   "direction": "east",
+   "no_background": true,
+   "outline": "selective outline"
+  }
+ }
+}
