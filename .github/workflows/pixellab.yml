@@ -1,0 +1,30 @@
+name: PixelLab
+on:
+  push:
+    branches: [pixellab-teste]
+    paths: ["pixellab/pedidos.json", "pixellab/gerar.py"]
+permissions:
+  contents: write
+concurrency: pixellab
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      K1: ${{ secrets.PIXELLAB_API_KEY }}
+      K2: ${{ secrets.PIXL_API_KEY }}
+      K3: ${{ secrets.PIXLAB_API_KEY }}
+      K4: ${{ secrets.PIXELAB_API_KEY }}
+      K5: ${{ secrets.PIXELLAB }}
+      K6: ${{ secrets.PIXLAB }}
+      K7: ${{ secrets.PIXELLAB_KEY }}
+      K8: ${{ secrets.PIXL_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 pixellab/gerar.py
+      - name: Salvar
+        if: always()
+        run: |
+          git config user.name "render-bot"; git config user.email "render-bot@users.noreply.github.com"
+          git add -A pixellab; git commit -q -m "PixelLab: resultados [skip ci]" || exit 0
+          git pull -q --rebase && git push -q
