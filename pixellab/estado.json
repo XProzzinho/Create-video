@@ -1,15 +1,51 @@
 {
  "log": [
   "secret PIXL_API_KEY: saldo HTTP 200",
-  "{'creditos_usd': 0.0, 'plano': None, 'geracoes': 40.0}",
-  "heroi: ok",
-  "heroi/ataque: ok",
-  "{'saldo_final': 0.0, 'geracoes': 33.0}"
+  "{'creditos_usd': 0.0, 'plano': None, 'geracoes': 33.0}",
+  "jovem: ok",
+  "jovem/andar: ok",
+  "heroi/andar: ok",
+  "bg_catedral: ok, restam 21.0",
+  "bg_salao: ok, restam 20.0",
+  "bg_portao: ok, restam 19.0",
+  "bg_vila: ok, restam 18.0",
+  "bg_floresta: ok, restam 17.0",
+  "bg_quarto: ok, restam 16.0",
+  "bg_horizonte: ok, restam 15.0",
+  "sapo1: ok, restam 14.0",
+  "sapo2: ok, restam 13.0",
+  "prima: ok, restam 12.0",
+  "pai: ok, restam 11.0",
+  "aventureiro: ok, restam 10.0",
+  "rosto_jovem: ok, restam 9.0",
+  "rosto_heroi: ok, restam 8.0",
+  "padre: ok, restam 7.0",
+  "{'saldo_final': 0.0, 'geracoes': 7.0}"
  ],
  "chars": {
-  "heroi": "f33f099b-ca32-4346-bdf2-bc2deaf6c917"
+  "heroi": "f33f099b-ca32-4346-bdf2-bc2deaf6c917",
+  "jovem": "ab5ec0db-32aa-40e3-98e1-184c6788ab71"
  },
  "anims": {
-  "heroi/ataque": "91e088e3-d535-403c-8d96-23804fe8befe"
+  "heroi/ataque": "91e088e3-d535-403c-8d96-23804fe8befe",
+  "jovem/andar": "f47daa5d-8208-4e20-b40a-c0b421122cc4",
+  "heroi/andar": "ceed86e3-f421-45dd-8fbb-35fbf8d74538"
+ },
+ "imgs": {
+  "bg_catedral": 1,
+  "bg_salao": 1,
+  "bg_portao": 1,
+  "bg_vila": 1,
+  "bg_floresta": 1,
+  "bg_quarto": 1,
+  "bg_horizonte": 1,
+  "sapo1": 1,
+  "sapo2": 1,
+  "prima": 1,
+  "pai": 1,
+  "aventureiro": 1,
+  "rosto_jovem": 1,
+  "rosto_heroi": 1,
+  "padre": 1
  }
 }
