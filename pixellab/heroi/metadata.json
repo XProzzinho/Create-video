@@ -1,0 +1,50 @@
+{
+  "group_id": "70c2e656-4084-4c34-b7b4-3ddd08a32a53",
+  "states": [
+    {
+      "character": {
+        "id": "f33f099b-ca32-4346-bdf2-bc2deaf6c917",
+        "name": "Idle",
+        "prompt": "original fantasy heavy knight, young man with brown skin, short dark brown hair, amber eyes, no helmet, bronze plate armor with large round pauldrons over a dark green tunic, orange cape, brown leather boots, carrying a tall green and bronze kite shield with a gold four-pointed star, spiked iron mace",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "template_id": "mannequin",
+        "directions": 8,
+        "view": "side",
+        "created_at": "2026-12-24T14:52:45.242903+00:00"
+      },
+      "folder": "Idle",
+      "frames": {
+        "rotations": {
+          "south": "Idle/rotations/south.png",
+          "south-east": "Idle/rotations/south-east.png",
+          "east": "Idle/rotations/east.png",
+          "north-east": "Idle/rotations/north-east.png",
+          "north": "Idle/rotations/north.png",
+          "north-west": "Idle/rotations/north-west.png",
+          "west": "Idle/rotations/west.png",
+          "south-west": "Idle/rotations/south-west.png"
+        },
+        "animations": {
+          "ataque": {
+            "east": [
+              "Idle/animations/ataque/east/frame_000.png",
+              "Idle/animations/ataque/east/frame_001.png",
+              "Idle/animations/ataque/east/frame_002.png",
+              "Idle/animations/ataque/east/frame_003.png",
+              "Idle/animations/ataque/east/frame_004.png",
+              "Idle/animations/ataque/east/frame_005.png",
+              "Idle/animations/ataque/east/frame_006.png",
+              "Idle/animations/ataque/east/frame_007.png",
+              "Idle/animations/ataque/east/frame_008.png"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "export_version": "3.1",
+  "export_date": "2026-12-24T14:54:21.513231"
+}

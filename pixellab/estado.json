@@ -1,0 +1,15 @@
+{
+ "log": [
+  "secret PIXL_API_KEY: saldo HTTP 200",
+  "{'creditos_usd': 0.0, 'plano': None, 'geracoes': 40.0}",
+  "heroi: ok",
+  "heroi/ataque: ok",
+  "{'saldo_final': 0.0, 'geracoes': 33.0}"
+ ],
+ "chars": {
+  "heroi": "f33f099b-ca32-4346-bdf2-bc2deaf6c917"
+ },
+ "anims": {
+  "heroi/ataque": "91e088e3-d535-403c-8d96-23804fe8befe"
+ }
+}
